@@ -5,6 +5,16 @@ const PORT = 3000;
 
 app.use(express.json());
 
+const loggingMiddleware = (req, res, next) => {
+  const timestamp = new Date().toISOString();
+  const method = req.method;
+  const url = req.url;
+  console.log(\[\] \ \\);
+  next();
+};
+
+app.use(loggingMiddleware);
+
 const authMiddleware = (req, res, next) => {
   const login = req.headers['x-login'];
   const password = req.headers['x-password'];
