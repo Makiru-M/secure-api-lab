@@ -9,7 +9,7 @@ const loggingMiddleware = (req, res, next) => {
   const timestamp = new Date().toISOString();
   const method = req.method;
   const url = req.url;
-  console.log(\[\] \ \\);
+  console.log(`[${timestamp}] ${method} ${url}`);
   next();
 };
 
@@ -66,5 +66,5 @@ app.get('/employees', authMiddleware, adminOnlyMiddleware, (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(\Server is running on http://localhost:\\);
+  console.log(`Server is running on http://localhost:${PORT}`);
 });

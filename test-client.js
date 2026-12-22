@@ -15,7 +15,7 @@ const runTests = async () => {
   
   console.log('\n[TEST 1] Getting documents as a user...');
   try {
-    const response = await fetch(\\/documents\, {
+    const response = await fetch(`${BASE_URL}/documents`, {
       method: 'GET',
       headers: userCredentials,
     });
@@ -28,7 +28,7 @@ const runTests = async () => {
 
   console.log('\n[TEST 2] Trying to get employees as a user...');
   try {
-    const response = await fetch(\\/employees\, {
+    const response = await fetch(`${BASE_URL}/employees`, {
       method: 'GET',
       headers: userCredentials,
     });
@@ -41,7 +41,7 @@ const runTests = async () => {
 
   console.log('\n[TEST 3] Getting employees as an admin...');
   try {
-    const response = await fetch(\\/employees\, {
+    const response = await fetch(`${BASE_URL}/employees`, {
       method: 'GET',
       headers: adminCredentials,
     });
